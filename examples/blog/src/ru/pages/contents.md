@@ -62,7 +62,7 @@ translations:
 
 - [Кастомизация — цветовые схемы, стили, шрифты и внешний вид](../posts/customization) — Темы оформления, стилевые пресеты, шрифты, иконки, фон главной и печать
 - [Свои макеты, слоты и компоненты страницы](../posts/layouts-and-slots) — Слоты Layout.vue, макет поста, contentLayout, сборка страниц из кирпичиков и лента на главной
-- [Расширение данных, CMS и сборка](../posts/extensibility) — TypeScript вместо YAML, кастомные поля категорий, теги для CMS, хуки сборки и микроразметка JSON-LD
+- [Расширение данных, CMS и сборка](../posts/extensibility) — TypeScript вместо YAML, JSON-схемы для IDE, кастомные поля категорий, теги для CMS, хуки сборки и микроразметка JSON-LD
 - [Диаграммы Mermaid и формулы KaTeX](../posts/mermaid-and-katex) — Опциональные markdown-плагины
 - [Внешний контент — CMS, API и свои data-лоадеры](../posts/external-content) — Контент из CMS или API
 

@@ -55,6 +55,56 @@ export default [
 
 ---
 
+## Схемы валидации и подсказки в IDE (JSON Schema)
+
+Чтобы получить автодополнение по <kbd>Ctrl</kbd>+<kbd>Space</kbd>, проверку типов и всплывающие подсказки с описанием каждого параметра прямо в редакторе (VS Code, Cursor, Neovim, WebStorm/IntelliJ), подключите официальные JSON-схемы темы.
+
+Схемы валидируют конфигурацию на лету и предотвращают опечатки в именах параметров и допустимых значениях (например, названиях цветовых схем `blue | green | teal...` или стилевых пресетов `soft | brutal | editorial...`).
+
+### 1. Подключение через директиву в начале файла
+
+Добавьте специальный комментарий для `yaml-language-server` в самую первую строку соответствующего YAML-файла:
+
+**Для `site.yaml` (Уровень 2) и `src/<локаль>/_site.yaml` (Уровень 3):**
+```yaml
+# yaml-language-server: $schema=https://unpkg.com/vitepress-theme-neptu/schema/site.schema.json
+```
+
+**Для `src/<локаль>/_categories.yaml`:**
+```yaml
+# yaml-language-server: $schema=https://unpkg.com/vitepress-theme-neptu/schema/categories.schema.json
+```
+
+**Для `src/<локаль>/_authors.yaml` (или секции `authors` в `site.yaml`):**
+```yaml
+# yaml-language-server: $schema=https://unpkg.com/vitepress-theme-neptu/schema/authors.schema.json
+```
+
+### 2. Централизованное подключение для проекта (VS Code / Cursor)
+
+Чтобы не добавлять строчку с комментарием в каждый отдельный YAML-файл, схему можно настроить один раз для всего проекта в файле `.vscode/settings.json` (требуется популярное расширение [Red Hat YAML](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml)):
+
+```json
+{
+  "yaml.schemas": {
+    "https://unpkg.com/vitepress-theme-neptu/schema/site.schema.json": [
+      "src/site.yaml",
+      "src/*/_site.yaml"
+    ],
+    "https://unpkg.com/vitepress-theme-neptu/schema/categories.schema.json": [
+      "src/*/_categories.yaml"
+    ],
+    "https://unpkg.com/vitepress-theme-neptu/schema/authors.schema.json": [
+      "src/*/_authors.yaml"
+    ]
+  }
+}
+```
+
+После этого редактор автоматически подхватит схемы для всех YAML-файлов темы, обеспечивая строгую типизацию и интерактивные подсказки.
+
+---
+
 ## Кастомные поля в данных и интеграция с CMS
 
 ### Кастомные поля категорий

@@ -271,6 +271,10 @@ console.log(theme.value.featureEnabled) // true
 
 Об их настройке читайте в статье [Настройки themeConfig](themeconfig-settings).
 
+::: tip Валидация и подсказки в IDE
+Для всех YAML-конфигов темы (`site.yaml`, `_site.yaml`, `_categories.yaml`, `_authors.yaml`) доступны официальные JSON-схемы для автодополнения и валидации полей в VS Code, Neovim и других редакторах. Подробнее — в статье [Расширение данных, CMS и сборка](extensibility#схемы-валидации-и-подсказки-в-ide-json-schema).
+:::
+
 ---
 
 Далее: [Настройки themeConfig — 2 и 3 уровень конфигурации](themeconfig-settings)
