@@ -26,7 +26,7 @@ A blog typically has few categories, and they form its structure — which is wh
 
 ## Category registry
 
-The file `src/<locale>/_categories.yaml` is the single place where categories are defined. It works just like [`_authors.yaml`](authors). If you need logic or computed values, you can use `_categories.ts` instead of YAML — a module exporting an array of records; `.ts` takes priority if both files exist.
+The file `src/<locale>/_categories.yaml` is the single place where categories are defined. It works just like [`_authors.yaml`](authors). It can also be written in TypeScript — see [TypeScript instead of YAML](customization#typescript-instead-of-yaml).
 
 ```yaml
 # src/en/_categories.yaml

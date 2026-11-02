@@ -371,6 +371,38 @@ Visual values are exposed as CSS variables on `.locale-selector-wrapper`. You ca
 
 Full list of variables with defaults — in the `LocaleSelector.vue` source. Dark theme is overridden via `.dark .locale-selector-wrapper { ... }`.
 
+## TypeScript instead of YAML
+
+Any of the theme's YAML config files can be written as a TypeScript module instead. Put a `.ts` file with the same name next to it (or instead of it) and export the value as `default`:
+
+| YAML | TypeScript | Where |
+|------|------------|-------|
+| `site.yaml` | `site.ts` | `src/` root, shared across locales |
+| `_site.yaml` | `_site.ts` | locale folder (`src/<locale>/`) |
+| `_authors.yaml` | `_authors.ts` | locale folder |
+| `_categories.yaml` | `_categories.ts` | locale folder |
+
+```ts
+// src/en/_categories.ts
+const base = { icon: 'fa6-solid:folder-open' }
+
+export default ['guides', 'news', 'advanced'].map((id) => ({
+  ...base,
+  id,
+  name: id[0].toUpperCase() + id.slice(1),
+}))
+```
+
+This is useful when values need logic: generating records in a loop, reusing shared constants, reading data from another module or JSON.
+
+Rules:
+
+- If both files exist, **`.ts` wins** and the YAML file is ignored.
+- The module must have a **default export** of the same shape as the YAML: an object for `site` / `_site`, an array for `_authors` / `_categories`. It is validated by the same schema.
+- `${...}` templates (e.g. `'${t.links.links}'`) work **only in YAML**. In TS, use ordinary code.
+- If the module fails to load, the theme logs a warning and falls back to the YAML file.
+- Changes to `.ts` files are picked up by the dev server just like YAML.
+
 ## Custom transform hooks
 
 When YAML settings aren't enough, the theme provides standard VitePress hooks in the configuration you pass to `defineBlogConfig`. Your hooks execute **after** the built-in transformers, so you extend rather than replace them:
