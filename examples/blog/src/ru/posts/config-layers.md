@@ -31,7 +31,7 @@ descriptionAsPreview: true
 | Оформление и поведение, одинаковые для языков: бренд, sidebar, nav, footer, ленты, SEO, иконки, publisher | `src/site.yaml` |
 | Язык, заголовок, описание, переводы, подписи и намеренные отличия одного языка | `src/<locale>/_site.yaml` |
 | Профили авторов одной локали | `src/<locale>/_authors.yaml` |
-| Рубрики одной локали | `src/<locale>/_categories.yaml` |
+| Категории одной локали | `src/<locale>/_categories.yaml` |
 
 ## Уровень 1 — `.vitepress/config.ts`
 
