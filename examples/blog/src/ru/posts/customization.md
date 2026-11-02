@@ -1,13 +1,13 @@
 ---
-title: Кастомизация — цветовые схемы, стили, шрифты, хуки, слоты и свои макеты
+title: Кастомизация — цветовые схемы, стили, шрифты и внешний вид
 description: >
   Восемь цветовых схем и шесть стилевых пресетов, собственный оттенок через
-  CSS-переменные, светлая и тёмная темы, свои шрифты, иконки, печатная версия
-  статьи, трансформ-хуки сборки, слоты макета и собственные макеты.
+  CSS-переменные, светлая и тёмная темы, свои шрифты, иконки, фон главной,
+  стилизация оглавления и печатная версия статьи.
 authorId: ivan-k
 date: 2026-08-04
 category: advanced
-tags: [theme, config, advanced]
+tags: [theme, config, styling]
 descriptionAsPreview: true
 ---
 
@@ -199,121 +199,14 @@ themeConfig:
 
 Подробнее о блоках главной — в [Домашней странице](home-page).
 
-## Кастомизация главной страницы
+## Макеты и слоты главной страницы
 
-YAML-настроек из `themeConfig.home` хватает для большинства сценариев: hero,
-секции, фон, внешний вид. Когда нужно больше контроля — тема отдаёт все
-строительные блоки главной как отдельные компоненты, а сам макет `BlogHome`
-поддерживает слоты.
+Если стандартных параметров `themeConfig.home` недостаточно, главную страницу можно
+собрать из отдельных строительных компонентов (`HomeHero`, `HomeSections`,
+`HomeLatestPosts` и др.) или обернуть в слоты `#home-before` и `#home-after`.
 
-### Слоты макета `home`
-
-Макет `layout: home` (компонент `BlogHome`) предоставляет слоты для
-дополнительного контента:
-
-| Слот | Расположение |
-|------|--------------|
-| `home-before` | Перед контентной областью (между шапкой и hero/секциями) |
-| `home-after` | После контентной области (перед закрытием страницы) |
-| `nav-bar-content-before` | В верхней панели, перед её содержимым (общий слот, есть во всех макетах) |
-
-Чтобы воспользоваться ими, оберните `BlogHome` в собственный компонент макета:
-
-```vue
-<!-- .vitepress/theme/CustomHome.vue -->
-<script setup>
-import BlogHome from 'vitepress-theme-neptu/layouts/BlogHome.vue'
-import { useScrollY } from 'vitepress-theme-neptu/composables'
-
-const { scrollY } = useScrollY()
-</script>
-
-<template>
-  <BlogHome :scroll-y="scrollY">
-    <template #home-before>
-      <MyBanner />
-    </template>
-    <template #home-after>
-      <MyCTA />
-    </template>
-  </BlogHome>
-</template>
-```
-
-Зарегистрируйте компонент глобально в `.vitepress/theme/index.ts` и укажите его
-в frontmatter:
-
-```yaml
----
-layout: CustomHome
----
-```
-
-### Сборка из отдельных компонентов
-
-Если нужно полностью контролировать структуру главной, соберите её из отдельных
-блоков. Все они экспортируются из `vitepress-theme-neptu/components`:
-
-| Компонент | Что выводит |
-|-----------|-------------|
-| `HomeHero` | Hero-блок из `home.hero` |
-| `HomeSections` | Все секции из `home.sections` разом |
-| `HomeFeaturedPosts` | Секция избранных постов |
-| `HomeLatestPosts` | Секция последних постов |
-| `HomePopularPosts` | Секция популярных постов |
-| `HomeTags` | Облако тегов |
-| `HomeCategories` | Список категорий |
-
-Пример собственного макета главной:
-
-```vue
-<!-- .vitepress/theme/CustomHome.vue -->
-<script setup lang="ts">
-import { useData } from 'vitepress'
-import {
-  HomeHero,
-  HomeFeaturedPosts,
-  HomeLatestPosts,
-  HomeTags,
-} from 'vitepress-theme-neptu/components'
-
-const { theme } = useData()
-</script>
-
-<template>
-  <div class="min-h-screen flex flex-col">
-    <!-- Своя шапка или навигация -->
-    <header class="w-full sticky top-0 z-10 bg-white/80 dark:bg-black/80 backdrop-blur">
-      <nav class="max-w-3xl mx-auto px-4 sm:px-7 py-3">
-        <a href="/">Мой блог</a>
-      </nav>
-    </header>
-    <main class="max-w-3xl mx-auto px-4 sm:px-7 w-full py-12">
-      <HomeHero v-if="theme.home?.hero" v-bind="theme.home.hero" />
-      <div class="vp-doc"><Content /></div>
-      <HomeFeaturedPosts :max-posts="3" />
-      <HomeLatestPosts :limit="10" />
-      <HomeTags :header="theme.t.tags" :limit="20" />
-    </main>
-  </div>
-</template>
-```
-
-Компоненты читают конфигурацию из `themeConfig` через `useThemeConfig()`, поэтому
-YAML-настройки (`home.hero`, `home.sections`, `perPage` и т. д.) продолжают
-работать — вам не нужно передавать пропсы вручную, если они уже заданы в
-конфиге. Пропсы вроде `:max-posts` или `:limit` позволяют переопределить
-значения для конкретного макета.
-
-### Полностью свой layout
-
-Если ни `BlogHome`, ни отдельные компоненты не подходят, создайте макет с нуля
-и подключите его через `layout` в frontmatter. Тема не накладывает ограничений
-на содержимое `index.md` — подойдёт любой Vue-компонент, зарегистрированный
-глобально.
-
-Полный справочник экспортируемых компонентов — на странице
-[Компонентов](components), раздел «Блоки главной страницы».
+Подробная инструкция по сборке главной страницы и макетам — в статье
+[Свои макеты, слоты и компоненты страницы](layouts-and-slots#кастомизация-главной-страницы).
 
 ## Печать
 
@@ -373,22 +266,9 @@ CSS-переменные и слоты для кастомизации.
 
 ### Слот `aside`
 
-Если в колонку нужно положить что-то своё — форму подписки, промо-блок, — есть
-слот `aside`. Его содержимое рендерится как есть, без рамки и подписи «Реклама»:
-
-```vue
-<template>
-  <Layout>
-    <template #aside>
-      <NewsletterCard />
-    </template>
-  </Layout>
-</template>
-```
-
-Слот и оглавление уживаются: оглавление остаётся наверху, ваш блок идёт ниже.
-Показ колонки на конкретных layout'ах по-прежнему управляется через
-`themeConfig.asideLayouts` и frontmatter `aside`.
+Если в колонку нужно положить что-то своё (форму подписки, промо-блок),
+используйте слот `#aside` в `Layout.vue`. Подробнее об архитектуре слотов макета —
+в статье [Свои макеты, слоты и компоненты страницы](layouts-and-slots#слот-aside-в-правой-колонке).
 
 ## Стилизация страницы выбора языка
 
@@ -433,307 +313,14 @@ CSS-переменные и слоты для кастомизации.
 `LocaleSelector.vue`. Тёмная тема переопределяется через `.dark
 .locale-selector-wrapper { ... }`.
 
-## TypeScript вместо YAML
-
-Любой YAML-конфиг темы можно описать TypeScript-модулем. Положите рядом (или вместо) `.ts`-файл с тем же именем и экспортируйте значение как `default`:
-
-| YAML | TypeScript | Где лежит |
-|------|------------|-----------|
-| `site.yaml` | `site.ts` | корень `src/`, общий для всех локалей |
-| `_site.yaml` | `_site.ts` | папка локали (`src/<locale>/`) |
-| `_authors.yaml` | `_authors.ts` | папка локали |
-| `_categories.yaml` | `_categories.ts` | папка локали |
-
-```ts
-// src/ru/_categories.ts
-const base = { icon: 'fa6-solid:folder-open' }
-
-export default [
-  { id: 'guides', name: 'Руководства' },
-  { id: 'news', name: 'Новости' },
-  { id: 'advanced', name: 'Продвинутое' },
-].map((c) => ({ ...base, ...c }))
-```
-
-Это пригодится, когда значения нужно вычислять: собрать записи в цикле, переиспользовать общие константы, взять данные из другого модуля или JSON.
-
-Правила:
-
-- Если есть оба файла, **побеждает `.ts`**, YAML игнорируется.
-- Модуль должен иметь **default-экспорт** той же формы, что и YAML: объект для `site` / `_site`, массив для `_authors` / `_categories`. Он проверяется той же схемой.
-- Шаблоны `${...}` (например, `'${t.links.links}'`) работают **только в YAML**. В TS используйте обычный код.
-- Если модуль не загрузился, тема выводит предупреждение и берёт YAML-файл.
-- Dev-сервер подхватывает изменения `.ts`-файлов так же, как YAML.
-
-## Пользовательские трансформ-хуки
-
-Когда настроек из YAML не хватает, тема предоставляет стандартные хуки VitePress
-в конфигурации, которую вы передаёте в `defineBlogConfig`. Ваши хуки выполняются
-**после** встроенных трансформеров, поэтому вы расширяете, а не заменяете их:
-
-```ts
-// .vitepress/config.ts
-export default async () => defineBlogConfig({
-  siteUrl: 'https://myblog.org',
-
-  async transformPageData(pageData, ctx) {
-    // Встроенные трансформеры уже выполнились (размеры изображений, заголовок,
-    // мета-теги, описание). Добавьте или измените поля здесь.
-    pageData.frontmatter.customField = 'value'
-  },
-
-  async transformHead(ctx) {
-    return [['meta', { name: 'custom', content: 'value' }]]
-  },
-
-  async buildEnd(siteConfig) {
-    // Выполняется после генерации RSS / robots.txt темой.
-  },
-})
-```
-
-Порядок выполнения для `transformPageData`:
-
-1. Встроенные: `collectImageDimensions` → `transformTitle` → `transformPageMeta` → `resolveDescription`
-2. Ваш хук
-
-Нужно запуститься **до** встроенных трансформеров? Используйте [`extends`](https://vitepress.dev/reference/site-config#extends)
-в VitePress — хуки из этой конфигурации срабатывают первыми.
-
-## Пользовательский макет поста
-
-Каждый строительный блок поста экспортируется из
-`vitepress-theme-neptu/components`, поэтому вы можете собрать собственный макет поста,
-сохранив общий интерфейс темы:
-
-```vue
-<script setup lang="ts">
-import {
-  PostDate, PostAuthor, PostImage, PostTags,
-  PostSocialShare, PostSimilarList, PostFooter,
-} from 'vitepress-theme-neptu/components'
-</script>
-
-<template>
-  <article>
-    <PostDate />
-    <PostAuthor />
-    <PostImage />
-    <div class="vp-doc"><Content /></div>
-    <PostTags />
-    <PostSocialShare />
-    <PostSimilarList />
-    <PostFooter />
-  </article>
-</template>
-```
-
-Затем подключите компонент в `.vitepress/theme/index.ts` как глобальный и используйте в frontmatter:
-
-```yaml
----
-layout: post
-contentLayout: CustomPost
----
-```
-
-Разница между двумя полями:
-
-- **`contentLayout`** заменяет только центральную колонку. Сайдбар, верхняя
-  панель, оглавление и правая колонка остаются от темы — это то, что нужно в
-  большинстве случаев.
-- **`layout`** с именем вашего компонента заменяет страницу целиком, вместе с
-  обвязкой.
-
-Если правки точечные, не заменяйте макет вовсе — используйте слоты (ниже).
-
-Полный список экспортируемых частей поста (`PostDate`, `PostAuthor`,
-`PostImage`, `PostTags`, `PostSocialShare`, `PostSimilarList`, `PostFooter`,
-`PostTopBar`, `PostVideoLink`, `PostDonateLink`, `PostComments`,
-`PostCategories` и другие) —
-в [Справочнике компонентов](components).
-
-## Слоты макета поста
-
-Если нужно добавить лишь небольшие фрагменты UI в стандартный макет поста, используйте слоты
-вместо полной замены компонента:
-
-```vue
-<!-- .vitepress/theme/Layout.vue -->
-<script setup>
-import Theme from 'vitepress-theme-neptu'
-const { Layout } = Theme
-</script>
-
-<template>
-  <Layout>
-    <template #post-header-before>
-      <BreadcrumbNav />
-    </template>
-
-    <template #post-content-after>
-      <NewsletterSignup />
-    </template>
-  </Layout>
-</template>
-```
-
-Доступные слоты внутри стандартного макета поста (`PageContent.vue`):
-
-| Слот | Расположение |
-|------|--------------|
-| `post-header-before` | До `<header>` (заголовок, дата, topbar) |
-| `post-header-after` | После `<header>` |
-| `post-content-before` | До markdown `<Content />` |
-| `post-content-after` | После markdown `<Content />` |
-| `post-footer` | Заменяет весь блок `<PostFooter />` |
-
-Эти слоты есть только у постов. На страницах с `layout: page` и служебных
-(`util`, `tag`, `archive`, `author`) выводится лишь `<Content />`, поэтому
-`post-*` слоты там не рендерятся.
-
-### Слоты общего макета
-
-Кроме содержимого поста, слоты есть и у обвязки страницы — сайдбара, шапки,
-правой колонки и футера. Они передаются в тот же `<Layout>`:
-
-| Слот | Расположение |
-|------|--------------|
-| `aside` | Правая колонка (реклама, промо) — от 1550px |
-| `sidebar-top` | Вверху левого сайдбара, над навигацией |
-| `sidebar-middle` | В середине левого сайдбара |
-| `sidebar-bottom` | Внизу левого сайдбара, под ссылками |
-| `sub-sidebar` | Дополнительная секция сайдбара |
-| `nav-bar-content-before` | В верхней панели, перед её содержимым |
-| `footer` | Заменяет футер сайта целиком |
-
-Правая колонка настраивается отдельно — какие страницы её показывают, как
-подключить рекламу и как поменять размеры, описано в
-[Настройках themeConfig](themeconfig-settings#правая-колонка).
-
-## Кастомизация футера сайта
-
-Футер сайта задаётся через `themeConfig.footer`:
-
-```ts
-// .vitepress/config.ts
-export default async () => defineBlogConfig({
-  themeConfig: {
-    footer: {
-      message: 'Выпущено под лицензией MIT.',
-      copyright: 'Copyright 2026',
-      links: [{ text: 'GitHub', href: 'https://github.com/...' }],
-    },
-  },
-})
-```
-
-Чтобы полностью заменить футер, используйте слот `footer` в своём `Layout.vue`:
-
-```vue
-<template>
-  <Layout>
-    <template #footer>
-      <MySiteFooter />
-    </template>
-  </Layout>
-</template>
-```
-
-Когда слот `footer` предоставлен, встроенный футер темы и его отступы не выводятся.
-Чтобы убрать футер полностью — не задавайте `themeConfig.footer` и не предоставляйте слот `footer`.
-
-## Кастомизация подвала поста
-
-Состав и порядок блоков подвала задаются массивом `themeConfig.postFooter` —
-он разобран в [Настройках themeConfig](themeconfig-settings#подвал-поста). Здесь — что делать,
-когда перестановки блоков мало.
-
-### Замена всего подвала
-
-Используйте слот `post-footer` в своём `Layout.vue`:
-
-```vue
-<template>
-  <Layout>
-    <template #post-footer>
-      <MyCustomFooter />
-    </template>
-  </Layout>
-</template>
-```
-
-### Переопределение отдельных блоков
-
-`PostFooter` предоставляет именованный слот для каждого ключа блока: `author`,
-`donate`, `comments`, `social-share`, `edit-link`, `categories`, `tags`, `similar`.
-Передайте свой контент, чтобы переопределить один блок, не трогая остальные.
-
-Эти слоты живут **внутри** `PostFooter` и не проксируются через цепочку макетов,
-поэтому их нельзя использовать прямо из `Layout.vue`. Чтобы добраться до них,
-соберите собственный `contentLayout` и отрендерите `PostFooter` вручную:
-
-```vue
-<!-- .vitepress/theme/CustomPostContent.vue -->
-<script setup>
-import { PostFooter } from 'vitepress-theme-neptu/components'
-</script>
-
-<template>
-  <article>
-    <div class="vp-doc"><Content /></div>
-    <PostFooter>
-      <template #donate>
-        <MyCustomDonate />
-      </template>
-    </PostFooter>
-  </article>
-</template>
-```
-
-Затем подключите компонент глобально и укажите в frontmatter:
-
-```yaml
----
-layout: post
-contentLayout: CustomPostContent
----
-```
-
-Так сайдбар, верхняя панель, оглавление и правая колонка остаются от темы —
-вы заменяете только центральную колонку и в ней тонко переопределяете один
-блок подвала.
-
-## Предупреждения при сборке
-
-`defineBlogConfig` выводит предупреждения в консоль для частых ошибок конфигурации:
-
-- Отсутствует `siteUrl` — SEO-функции могут генерировать битые URL.
-- Пустые `locales` — тема требует хотя бы одну локаль.
-
-Эти предупреждения появляются только при запуске сборки / dev-сервера.
-
-
-## Свой рекламный блок и свое размещение на странице
-
-Чтобы поставить блок в конкретное место, напишите компонент в markdown руками —
-автоматические блоки расставляются независимо от ручных:
-
-```md
-Первая часть статьи.
-
-<NeptuAd />
-
-Продолжение.
-```
-
-
 ## Что дальше
 
-- [Справочник компонентов](components) — что можно импортировать из темы.
-- [Внешний контент](external-content) — контент из CMS или API.
-- [Рекламные блоки](ads) — свой компонент в слотах темы.
+Для более глубокой настройки структуры страниц, интеграций и конвейера сборки изучите:
+
+- [Свои макеты, слоты и компоненты страницы](layouts-and-slots) — слоты `Layout.vue`, кастомизация макета поста, `contentLayout` и сборка страниц из блоков.
+- [Расширение данных, CMS и сборка](extensibility) — TypeScript-конфиги, кастомные поля категорий, интеграция с CMS, хуки сборки и микроразметка JSON-LD.
+- [Справочник компонентов, composables и утилит](components) — полный список экспортов темы.
 
 ---
 
-Далее: [Переводы интерфейса и страница выбора языка](i18n-translations)
+Далее: [Свои макеты, слоты и компоненты страницы](layouts-and-slots)
