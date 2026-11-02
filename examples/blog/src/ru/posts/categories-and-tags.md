@@ -55,9 +55,7 @@ descriptionAsPreview: true
 :::
 
 ::: tip Можно и в `_site.yaml`
-То же самое пишется в `themeConfig.categories` внутри `_site.yaml` — слои
-объединяются по `id`. Но отдельный файл удобнее: его удбобно редактирвоать в CMS вроде Sveltia, и
-он не раздувает конфиг сайта.
+Категории можно задать и в конфиге `_site.yaml` в поле `themeConfig.categories`.
 :::
 
 ::: tip Подсказки в редакторе
