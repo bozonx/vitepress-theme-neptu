@@ -1,5 +1,11 @@
 # vitepress-theme-neptu
 
+## 0.20.2
+
+### Patch Changes
+
+- 34d5f53: Change deploy
+
 ## 0.20.1
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # create-neptu-blog
 
+## 0.20.2
+
+### Patch Changes
+
+- Updated dependencies [34d5f53]
+  - vitepress-theme-neptu@0.20.2
+
 ## 0.20.1
 
 ### Patch Changes
