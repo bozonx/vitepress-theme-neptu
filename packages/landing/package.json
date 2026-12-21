@@ -6,6 +6,11 @@
   "type": "module",
   "author": "Ivan Kozyrin <ipkozyrin@gmail.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bozonx/vitepress-theme-neptu.git",
+    "directory": "packages/landing"
+  },
   "engines": {
     "node": ">=22.18.0"
   },

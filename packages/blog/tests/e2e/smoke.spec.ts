@@ -28,7 +28,9 @@ test('root renders locale selector without redirecting', async ({ page }) => {
 test('recent posts page loads', async ({ page }) => {
   await page.goto('en/recent/1', { waitUntil: 'domcontentloaded' })
   await expect(page).toHaveTitle(/Recent/)
-  await expect(page.getByText('All frontmatter fields')).toBeVisible()
+  const main = page.getByRole('main')
+  await expect(main.getByRole('heading', { level: 1, name: 'Recent' })).toBeVisible()
+  await expect(main.getByRole('article').first().getByRole('heading', { level: 2 })).toBeVisible()
 })
 
 // ---------------------------------------------------------------------------
