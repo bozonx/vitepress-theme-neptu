@@ -19,6 +19,7 @@ export {
 } from './defineBlogSite.ts'
 export {
   createThemeHeadScript,
+  createDirHeadScript,
   COLOR_STORAGE_KEY,
   COLOR_ATTRIBUTE,
   STYLE_STORAGE_KEY,

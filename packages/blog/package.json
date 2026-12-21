@@ -21,6 +21,7 @@
     "access": "public"
   },
   "files": [
+    "dist",
     "src",
     "!src/.vitepress",
     "schema",
@@ -40,15 +41,15 @@
     },
     "./configs": {
       "types": "./src/configs/index.ts",
-      "import": "./src/configs/index.ts"
+      "import": "./dist/configs/index.js"
     },
     "./utils": {
       "types": "./src/utils/shared/index.ts",
-      "import": "./src/utils/shared/index.ts"
+      "import": "./dist/utils/shared/index.js"
     },
     "./utils/node": {
       "types": "./src/utils/node/index.ts",
-      "import": "./src/utils/node/index.ts"
+      "import": "./dist/utils/node/index.js"
     },
     "./utils/client": {
       "types": "./src/utils/client/index.ts",
@@ -64,15 +65,15 @@
     },
     "./list-helpers/node": {
       "types": "./src/list-helpers/node.ts",
-      "import": "./src/list-helpers/node.ts"
+      "import": "./dist/list-helpers/node.js"
     },
     "./constants": {
       "types": "./src/constants.ts",
-      "import": "./src/constants.ts"
+      "import": "./dist/constants.js"
     },
     "./transformers": {
       "types": "./src/transformers/index.ts",
-      "import": "./src/transformers/index.ts"
+      "import": "./dist/transformers/index.js"
     },
     "./composables": {
       "types": "./src/composables/index.ts",
@@ -93,11 +94,11 @@
     "./search-modal.css": "./src/styles/search-modal.css",
     "./configs/sharedLocalesBase/en": {
       "types": "./src/configs/sharedLocalesBase/en.ts",
-      "import": "./src/configs/sharedLocalesBase/en.ts"
+      "import": "./dist/configs/sharedLocalesBase/en.js"
     },
     "./configs/sharedLocalesBase/ru": {
       "types": "./src/configs/sharedLocalesBase/ru.ts",
-      "import": "./src/configs/sharedLocalesBase/ru.ts"
+      "import": "./dist/configs/sharedLocalesBase/ru.js"
     },
     "./src/*": "./src/*"
   },
@@ -112,6 +113,8 @@
     }
   },
   "scripts": {
+    "build": "vite build --config vite.build.config.ts",
+    "prepublishOnly": "npm run build",
     "generate:icons": "node scripts/generate-icon-bundle.mjs",
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint .",
