@@ -6,16 +6,9 @@ import {
   resolveTranslationRelativePathCandidates,
 } from '../utils/shared/index.ts'
 import type { ExtendedPageData, ExtendedSiteConfig } from '../types.d.ts'
+import { TRANSLATION_LINKS_KEY } from '../constants.ts'
 
-/**
- * Frontmatter key holding the resolved translations of an ordinary page, as
- * `{ [localeCode]: relativePath }`.
- *
- * Prefixed to mark it as theme-generated: it is written during
- * `transformPageData` and overwrites whatever a post might declare under this
- * name.
- */
-export const TRANSLATION_LINKS_KEY = '__neptuTranslations'
+export { TRANSLATION_LINKS_KEY }
 
 /**
  * Resolves, at build time, which locales actually have a translation of this

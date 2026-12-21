@@ -35,6 +35,11 @@ jobs:
       - name: Validate landing blocks
         run: npm run validate:blocks
 
+      - name: Build theme packages
+        run: |
+          npm run build -w vitepress-theme-neptu
+          npm run build -w vitepress-theme-neptu-landing
+
       - name: Type check
         run: npm run typecheck
 
