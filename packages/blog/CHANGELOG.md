@@ -1,5 +1,12 @@
 # vitepress-theme-neptu
 
+## 0.20.3
+
+### Patch Changes
+
+- 96e5798: fix
+- ddd44c2: fix
+
 ## 0.20.2
 
 ### Patch Changes

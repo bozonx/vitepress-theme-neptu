@@ -1,5 +1,15 @@
 # vitepress-theme-neptu-landing
 
+## 0.20.3
+
+### Patch Changes
+
+- 96e5798: fix
+- ddd44c2: fix
+- Updated dependencies [96e5798]
+- Updated dependencies [ddd44c2]
+  - vitepress-theme-neptu@0.20.3
+
 ## 0.20.2
 
 ### Patch Changes
