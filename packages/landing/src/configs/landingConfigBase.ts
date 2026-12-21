@@ -48,8 +48,8 @@ import { createLandingHeadScript, createDirHeadScript } from './headScript.ts'
 // Imported from the modules rather than the barrels: the `configs` barrel
 // pulls in the whole server-side config pipeline, and both of these are
 // dependency-free.
-import { createConsentHeadScript } from 'vitepress-theme-neptu/src/configs/consentHeadScript.ts'
-import { DEFAULT_ADS_IN_CONTENT } from 'vitepress-theme-neptu/src/utils/shared/ads.ts'
+import { createConsentHeadScript } from 'vitepress-theme-neptu/configs'
+import { DEFAULT_ADS_IN_CONTENT } from 'vitepress-theme-neptu/utils'
 import type {
   LandingUserConfig,
   ResolvedLandingConfig,

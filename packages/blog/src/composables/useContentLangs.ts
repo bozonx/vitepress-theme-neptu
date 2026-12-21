@@ -6,7 +6,7 @@ import {
   pickExistingTranslationRelativePath,
   resolveTranslationRelativePathCandidates,
 } from '../utils/shared/index.ts'
-import { TRANSLATION_LINKS_KEY } from '../transformers/resolveTranslationLinks.ts'
+import { TRANSLATION_LINKS_KEY } from '../constants.ts'
 
 interface LocaleLink {
   text: string

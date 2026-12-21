@@ -1,7 +1,4 @@
-// Imported from the module rather than the `configs` barrel: the barrel pulls
-// in the whole server-side config pipeline, and this file only needs a string
-// builder with no dependencies of its own.
-import { createThemeHeadScript } from 'vitepress-theme-neptu/src/configs/headScript.ts'
+import { createThemeHeadScript } from 'vitepress-theme-neptu/configs'
 
 export {
   COLOR_STORAGE_KEY,
@@ -9,7 +6,7 @@ export {
   STYLE_STORAGE_KEY,
   STYLE_ATTRIBUTE,
   createDirHeadScript,
-} from 'vitepress-theme-neptu/src/configs/headScript.ts'
+} from 'vitepress-theme-neptu/configs'
 
 /**
  * Inline script injected into `<head>` by `mergeLandingConfig`.

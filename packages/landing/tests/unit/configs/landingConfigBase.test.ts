@@ -28,8 +28,11 @@ vi.mock('vitepress-theme-neptu/transformers', () => ({
   mdAdSlots: vi.fn(),
 }))
 
-vi.mock('vitepress-theme-neptu/utils', () => ({
-  omitUndefined: (obj: Record<string, unknown>) =>
+vi.mock('vitepress-theme-neptu/utils', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('vitepress-theme-neptu/utils')>()
+  return {
+    ...actual,
+    omitUndefined: (obj: Record<string, unknown>) =>
     Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== undefined)),
   hasNoIndex: vi.fn(() => false),
   isSeoEnabled: vi.fn(() => true),
@@ -119,7 +122,8 @@ vi.mock('vitepress-theme-neptu/utils', () => ({
   resolveExternalLinkIcon: vi.fn((userVal: boolean | undefined, defaultVal: boolean) =>
     typeof userVal === 'boolean' ? userVal : defaultVal
   ),
-}))
+  }
+})
 
 vi.mock('vitepress-theme-neptu/utils/node', () => ({
   assertStrictLocaleStructure: vi.fn((config: { locales?: Record<string, unknown> }) => {
