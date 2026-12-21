@@ -59,8 +59,11 @@ vi.mock('vitepress-theme-neptu/utils/node', async (importOriginal) => {
   }
 })
 
-vi.mock('vitepress-theme-neptu/utils', () => ({
-  interpolateDollarTemplate: vi.fn(
+vi.mock('vitepress-theme-neptu/utils', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('vitepress-theme-neptu/utils')>()
+  return {
+    ...actual,
+    interpolateDollarTemplate: vi.fn(
     (tmpl: string | null | undefined, data: Record<string, unknown> | null) => {
       if (!tmpl) return ''
       let result = tmpl
@@ -133,7 +136,8 @@ vi.mock('vitepress-theme-neptu/utils', () => ({
   normalizeSitemapUrl: vi.fn((p: string) => p),
   warnMissingRequired: vi.fn(),
   resolveExternalLinkIcon: vi.fn((_u: boolean | undefined, d: boolean) => d),
-}))
+  }
+})
 
 const { mockedExistsSync, mockedReaddir } = vi.hoisted(() => ({
   mockedExistsSync: vi.fn(() => true),
