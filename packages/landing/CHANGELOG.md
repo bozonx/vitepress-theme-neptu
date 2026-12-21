@@ -1,0 +1,11 @@
+# vitepress-theme-neptu-landing
+
+## 0.20.1
+
+### Patch Changes
+
+- 2ec84d4: release
+- 92b058b: Update
+- Updated dependencies [2ec84d4]
+- Updated dependencies [92b058b]
+  - vitepress-theme-neptu@0.20.1
