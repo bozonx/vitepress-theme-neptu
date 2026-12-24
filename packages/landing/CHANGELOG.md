@@ -1,5 +1,12 @@
 # vitepress-theme-neptu-landing
 
+## 0.20.5
+
+### Patch Changes
+
+- 3a45803: fix
+- vitepress-theme-neptu@0.20.5
+
 ## 0.20.4
 
 ### Patch Changes
