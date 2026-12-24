@@ -41,6 +41,10 @@ import {
 } from 'vitepress-theme-neptu/transformers'
 import type { SitemapItem } from 'vitepress-theme-neptu/transformers'
 import { resolveBlockMedia } from '../utils/resolveBlockMedia.ts'
+import {
+  renderBlockMarkdown,
+  type BlockMarkdownRenderer,
+} from '../utils/renderBlockMarkdown.ts'
 import { tasklist } from '@mdit/plugin-tasklist'
 import landingBaseLocales from './landingLocalesBase/index.ts'
 import { autoLoadLocales } from './loadLocale.ts'
@@ -123,6 +127,7 @@ export function mergeLandingConfig(
 
   const noIndexUrls = new Set<string>()
   const sitemapSiteUrl = resolveSitemapSiteUrl(config.siteUrl, config.base)
+  let mdRenderer: BlockMarkdownRenderer | undefined
 
   const primaryLocaleKey =
     config.primaryLocale || Object.keys(config.locales || {})[0]
@@ -245,6 +250,7 @@ export function mergeLandingConfig(
         class: externalLinkIcon ? 'vp-external-link-icon' : undefined,
       }),
       config: (md) => {
+        mdRenderer = md
         md.use(mdImage, { srcDir: config.srcDir })
         md.use(tasklist, { disabled: false })
         // Places in-content ad slots while the page is compiled, so they are
@@ -300,6 +306,10 @@ export function mergeLandingConfig(
       extendedPageData.frontmatter.blocks = resolveBlockMedia(
         extendedPageData.frontmatter.blocks,
         extendedPageData.relativePath
+      ) as typeof extendedPageData.frontmatter.blocks
+      extendedPageData.frontmatter.blocks = renderBlockMarkdown(
+        extendedPageData.frontmatter.blocks,
+        mdRenderer
       ) as typeof extendedPageData.frontmatter.blocks
       transformTitle(extendedPageData, { siteConfig: extendedSiteConfig })
       transformPageMeta(extendedPageData)

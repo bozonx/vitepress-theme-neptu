@@ -1,3 +1,4 @@
+import fs from 'node:fs'
 import path from 'node:path'
 
 import { resetAnalyticsState } from '../../list-helpers/loadPostsStats.ts'
@@ -8,8 +9,10 @@ interface ViteDevServer {
   watcher: {
     add(pattern: string | string[]): void
     on(event: string, handler: (filePath: string) => void): void
+    emit?(event: string, ...args: unknown[]): boolean
   }
   config: {
+    root?: string
     logger: {
       info(msg: string, options?: { timestamp?: boolean }): void
       error(msg: string): void
@@ -21,6 +24,25 @@ interface ViteDevServer {
 interface Plugin {
   name: string
   configureServer(server: ViteDevServer): void
+}
+
+const VITEPRESS_CONFIG_FILES = [
+  'config.ts',
+  'config.mts',
+  'config.js',
+  'config.mjs',
+]
+
+function findVitePressConfigPath(dirs: Array<string | undefined>): string | undefined {
+  for (const dir of dirs) {
+    if (!dir) continue
+    const vpDir = path.join(path.resolve(dir), '.vitepress')
+    for (const file of VITEPRESS_CONFIG_FILES) {
+      const candidate = path.join(vpDir, file)
+      if (fs.existsSync(candidate)) return candidate
+    }
+  }
+  return undefined
 }
 
 /**
@@ -87,11 +109,23 @@ export function createSiteYamlHotReloadPlugin(srcDir: string): Plugin {
           // gives a build that hit an analytics outage a way to recover
           // without killing the dev server.
           resetAnalyticsState()
-          server.restart().catch((error: Error) => {
-            server.config.logger.error(
-              `[neptu-blog] Failed to restart dev server: ${error.message}`
-            )
-          })
+
+          // Trigger VitePress's own config-reload path (hotUpdate -> restartServer)
+          // instead of calling Vite's server.restart() directly, which closes
+          // the Vite server without VitePress recreating it and exits `npm run dev`.
+          const configPath = findVitePressConfigPath([
+            absSrcDir,
+            server.config.root,
+          ])
+          if (configPath && typeof server.watcher.emit === 'function') {
+            server.watcher.emit('change', configPath)
+          } else {
+            server.restart().catch((error: Error) => {
+              server.config.logger.error(
+                `[neptu-blog] Failed to restart dev server: ${error.message}`
+              )
+            })
+          }
         }, 300)
       }
 
