@@ -1,6 +1,6 @@
 {
   "name": "create-neptu-blog",
-  "version": "0.20.3",
+  "version": "0.20.4",
   "description": "Scaffold a new blog powered by vitepress-theme-neptu",
   "type": "module",
   "author": "Ivan Kozyrin <ipkozyrin@gmail.com>",
@@ -37,7 +37,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "vitepress-theme-neptu": "^0.20.3"
+    "vitepress-theme-neptu": "^0.20.4"
   },
   "scripts": {
     "lint": "eslint .",
