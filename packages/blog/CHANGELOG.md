@@ -1,5 +1,9 @@
 # vitepress-theme-neptu
 
+## 0.20.6
+
+No changes in this release.
+
 ## 0.20.5
 
 No changes in this release.
