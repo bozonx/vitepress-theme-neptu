@@ -90,7 +90,12 @@ describe('renderBlockMarkdown', () => {
       },
     ]
 
-    const result = renderBlockMarkdown(blocks, md) as any[]
+    const result = renderBlockMarkdown(blocks, md) as [
+      { items: Array<{ bullets: string[] }> },
+      { items: Array<{ question: string; answer: string }> },
+      { plans: Array<{ title: string; text: string }> },
+      { content: string },
+    ]
     expect(result[0].items[0].bullets).toEqual([
       'Edit <code>config.yaml</code>',
       'See <strong>live</strong> updates',
@@ -125,7 +130,13 @@ describe('renderBlockMarkdown', () => {
       },
     ]
 
-    const result = renderBlockMarkdown(blocks, md) as any[]
+    const result = renderBlockMarkdown(blocks, md) as [
+      { items: Array<{ code: string }> },
+      {
+        columns: Array<{ title: string; text: string }>
+        rows: Array<{ text: string }>
+      },
+    ]
     expect(result[0].items[0].code).toBe('echo **not-bold** `not-code`')
     expect(result[1].columns[0].title).toBe('Plan `A`')
     expect(result[1].columns[0].text).toBe('**desc**')
