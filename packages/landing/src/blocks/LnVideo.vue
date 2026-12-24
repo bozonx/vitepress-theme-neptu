@@ -138,7 +138,7 @@ const sectionProps = useSectionProps(props)
         </button>
       </div>
 
-      <figcaption v-if="props.caption" class="ln-video__caption">{{ props.caption }}</figcaption>
+      <figcaption v-if="props.caption" class="ln-video__caption" v-html="props.caption" />
     </figure>
 
     <LnButtonGroup

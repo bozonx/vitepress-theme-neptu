@@ -215,7 +215,7 @@ const onSubmit = async (event: Event): Promise<void> => {
           {{ props.errorText ?? label('error', 'Something went wrong. Please try again.') }}
         </p>
 
-        <p v-if="props.note" class="ln-form__note">{{ props.note }}</p>
+        <p v-if="props.note" class="ln-form__note" v-html="props.note" />
         <slot />
       </form>
     </div>

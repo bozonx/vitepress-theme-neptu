@@ -111,7 +111,7 @@ describe('renderBlockMarkdown', () => {
     expect(result[3].content).toContain('<li>item <strong>one</strong></li>')
   })
 
-  it('leaves non-prose and mustache-only block fields untouched', () => {
+  it('renders note, caption, compare, and code caption while leaving code untouched', () => {
     const blocks = [
       {
         type: 'code',
@@ -120,27 +120,36 @@ describe('renderBlockMarkdown', () => {
             label: 'Bash',
             lang: 'bash',
             code: 'echo **not-bold** `not-code`',
+            caption: 'Writes to `/dev/uinput` — see [docs](/docs).',
           },
         ],
       },
       {
         type: 'compare',
+        note: 'Подробнее — на странице [сравнения](/ru/doc/comparison).',
         columns: [{ title: 'Plan `A`', text: '**desc**' }],
         rows: [{ label: 'Feature', text: '`note`', values: [true] }],
       },
     ]
 
     const result = renderBlockMarkdown(blocks, md) as [
-      { items: Array<{ code: string }> },
+      { items: Array<{ code: string; caption: string }> },
       {
+        note: string
         columns: Array<{ title: string; text: string }>
         rows: Array<{ text: string }>
       },
     ]
     expect(result[0].items[0].code).toBe('echo **not-bold** `not-code`')
+    expect(result[0].items[0].caption).toBe(
+      'Writes to <code>/dev/uinput</code> — see <a href="/docs.html">docs</a>.'
+    )
+    expect(result[1].note).toBe(
+      'Подробнее — на странице <a href="/ru/doc/comparison.html">сравнения</a>.'
+    )
     expect(result[1].columns[0].title).toBe('Plan `A`')
-    expect(result[1].columns[0].text).toBe('**desc**')
-    expect(result[1].rows[0].text).toBe('`note`')
+    expect(result[1].columns[0].text).toBe('<strong>desc</strong>')
+    expect(result[1].rows[0].text).toBe('<code>note</code>')
   })
 
   it('returns input unchanged when renderer is missing or blocks is not an array', () => {

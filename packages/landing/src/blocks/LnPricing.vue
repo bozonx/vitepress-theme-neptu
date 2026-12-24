@@ -152,14 +152,14 @@ const sectionProps = useSectionProps(props)
               :icon="feature.included === false ? 'fa6-solid:xmark' : 'fa6-solid:check'"
               size="0.85rem"
             />
-            <span>{{ feature.text }}</span>
+            <span v-html="feature.text" />
           </li>
         </ul>
       </LnCard>
       <slot />
     </LnGrid>
 
-    <p v-if="props.note" class="ln-pricing__note">{{ props.note }}</p>
+    <p v-if="props.note" class="ln-pricing__note" v-html="props.note" />
   </LnSection>
 </template>
 

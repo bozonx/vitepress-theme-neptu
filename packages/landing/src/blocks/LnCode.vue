@@ -176,7 +176,7 @@ const sectionProps = useSectionProps(props)
           <!-- eslint-disable-next-line vue/no-v-html -- pre-highlighted markup is author-supplied -->
           <div v-if="sample.html" class="ln-code__pre" v-html="sample.html" />
           <pre v-else class="ln-code__pre"><code>{{ sample.code }}</code></pre>
-          <p v-if="sample.caption" class="ln-code__caption">{{ sample.caption }}</p>
+          <p v-if="sample.caption" class="ln-code__caption" v-html="sample.caption" />
         </div>
 
         <div v-if="!samples.length" class="ln-code__panel"><slot /></div>

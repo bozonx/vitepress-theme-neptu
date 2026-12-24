@@ -114,11 +114,11 @@ const onKeydown = (event: KeyboardEvent): void => {
           @click="!item.link && open(i)"
         >
           <img :src="resolveUrl(item.src)" :alt="item.alt ?? ''" loading="lazy" :style="props.variant === 'grid' ? { aspectRatio: item.mediaRatio ?? props.mediaRatio } : undefined" />
-          <span v-if="item.caption" class="ln-gallery__caption">{{ item.caption }}</span>
+          <span v-if="item.caption" class="ln-gallery__caption" v-html="item.caption" />
         </component>
         <div v-if="item.title || item.text || item.tags?.length || item.actions?.length" class="ln-gallery__body">
-          <h3 v-if="item.title">{{ item.title }}</h3>
-          <p v-if="item.text">{{ item.text }}</p>
+          <h3 v-if="item.title" v-html="item.title" />
+          <p v-if="item.text" v-html="item.text" />
           <div v-if="item.tags?.length" class="ln-gallery__tags"><span v-for="tag in item.tags" :key="tag">{{ tag }}</span></div>
           <LnButtonGroup v-if="item.actions?.length" :actions="item.actions" size="sm" />
         </div>
@@ -141,9 +141,11 @@ const onKeydown = (event: KeyboardEvent): void => {
           :src="resolveUrl(activeItem.src)"
           :alt="activeItem.alt ?? ''"
         />
-        <p v-if="activeItem?.caption" class="ln-gallery__viewer-caption">
-          {{ activeItem.caption }}
-        </p>
+        <p
+          v-if="activeItem?.caption"
+          class="ln-gallery__viewer-caption"
+          v-html="activeItem.caption"
+        />
 
         <button
           v-if="(props.items?.length ?? 0) > 1"

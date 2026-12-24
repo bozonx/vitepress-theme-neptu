@@ -65,7 +65,7 @@ const sectionProps = useSectionProps(props)
           />
         </div>
 
-        <blockquote class="ln-testimonial__text">{{ item.text }}</blockquote>
+        <blockquote class="ln-testimonial__text" v-html="item.text" />
 
         <footer class="ln-testimonial__footer">
           <img

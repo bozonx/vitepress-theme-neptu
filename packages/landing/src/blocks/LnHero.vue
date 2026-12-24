@@ -154,7 +154,7 @@ const coverSpec = computed(() => {
             class="ln-hero__actions"
           />
 
-          <p v-if="props.note" class="ln-hero__note">{{ props.note }}</p>
+          <p v-if="props.note" class="ln-hero__note" v-html="props.note" />
           <slot name="after" />
         </div>
 

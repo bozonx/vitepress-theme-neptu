@@ -56,9 +56,7 @@ const sectionProps = useSectionProps(props)
           :align="props.variant === 'split' ? 'start' : props.align"
           :spacing="false"
         />
-        <p v-if="props.note && props.variant !== 'split'" class="ln-cta__note">
-          {{ props.note }}
-        </p>
+        <p v-if="props.note && props.variant !== 'split'" class="ln-cta__note" v-html="props.note" />
       </div>
 
       <div class="ln-cta__side">
@@ -68,9 +66,7 @@ const sectionProps = useSectionProps(props)
           :align="props.variant === 'split' ? 'start' : props.align"
           size="lg"
         />
-        <p v-if="props.note && props.variant === 'split'" class="ln-cta__note">
-          {{ props.note }}
-        </p>
+        <p v-if="props.note && props.variant === 'split'" class="ln-cta__note" v-html="props.note" />
       </div>
 
       <LnMedia v-if="props.image" :media="props.image" class="ln-cta__media" />

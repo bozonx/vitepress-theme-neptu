@@ -13,10 +13,20 @@ const ITEM_HTML_BLOCK_TYPES = new Set([
   'steps',
   'timeline',
   'faq',
+  'testimonials',
+  'gallery',
+  'stats',
 ])
 
-const INLINE_TOP_FIELDS = ['title', 'text', 'consent'] as const
-const INLINE_ITEM_FIELDS = ['title', 'text', 'question', 'answer'] as const
+const INLINE_TOP_FIELDS = ['title', 'text', 'consent', 'note', 'caption'] as const
+const INLINE_ITEM_FIELDS = [
+  'title',
+  'text',
+  'question',
+  'answer',
+  'note',
+  'caption',
+] as const
 
 function renderInlineField(
   value: unknown,
@@ -72,6 +82,17 @@ function transformBlock(
     record.items = record.items.map((item) => transformItem(item, md))
   }
 
+  if (type === 'code' && Array.isArray(record.items)) {
+    record.items = record.items.map((item) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) return item
+      const itemRecord = { ...(item as Record<string, unknown>) }
+      if ('caption' in itemRecord) {
+        itemRecord.caption = renderInlineField(itemRecord.caption, md)
+      }
+      return itemRecord
+    })
+  }
+
   if (type === 'pricing' && Array.isArray(record.plans)) {
     record.plans = record.plans.map((plan) => {
       if (!plan || typeof plan !== 'object' || Array.isArray(plan)) return plan
@@ -79,7 +100,52 @@ function transformBlock(
       if ('text' in planRecord) {
         planRecord.text = renderInlineField(planRecord.text, md)
       }
+      if (Array.isArray(planRecord.features)) {
+        planRecord.features = planRecord.features.map((feature) => {
+          if (typeof feature === 'string') return renderInlineField(feature, md)
+          if (!feature || typeof feature !== 'object' || Array.isArray(feature)) return feature
+          const featureRecord = { ...(feature as Record<string, unknown>) }
+          if ('text' in featureRecord) {
+            featureRecord.text = renderInlineField(featureRecord.text, md)
+          }
+          return featureRecord
+        })
+      }
       return planRecord
+    })
+  }
+
+  if (type === 'compare') {
+    if (Array.isArray(record.columns)) {
+      record.columns = record.columns.map((column) => {
+        if (!column || typeof column !== 'object' || Array.isArray(column)) return column
+        const colRecord = { ...(column as Record<string, unknown>) }
+        if ('text' in colRecord) {
+          colRecord.text = renderInlineField(colRecord.text, md)
+        }
+        return colRecord
+      })
+    }
+    if (Array.isArray(record.rows)) {
+      record.rows = record.rows.map((row) => {
+        if (!row || typeof row !== 'object' || Array.isArray(row)) return row
+        const rowRecord = { ...(row as Record<string, unknown>) }
+        if ('text' in rowRecord) {
+          rowRecord.text = renderInlineField(rowRecord.text, md)
+        }
+        return rowRecord
+      })
+    }
+  }
+
+  if (type === 'team' && Array.isArray(record.members)) {
+    record.members = record.members.map((member) => {
+      if (!member || typeof member !== 'object' || Array.isArray(member)) return member
+      const memberRecord = { ...(member as Record<string, unknown>) }
+      if ('text' in memberRecord) {
+        memberRecord.text = renderInlineField(memberRecord.text, md)
+      }
+      return memberRecord
     })
   }
 
@@ -92,7 +158,7 @@ function transformBlock(
  *
  * Existing inline HTML (such as `<span class="ln-accent">` or `<code>`) is
  * preserved by markdown-it when `html: true` is enabled. Non-prose fields
- * (`code`, `link`, `icon`, `actions`, `columns`, etc.) are left untouched.
+ * (`code`, `link`, `icon`, `actions`, etc.) are left untouched.
  */
 export function renderBlockMarkdown(
   blocks: unknown,

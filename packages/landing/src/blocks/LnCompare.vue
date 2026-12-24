@@ -117,7 +117,7 @@ watch(
             >
               <span v-if="column.badge" class="ln-compare__badge">{{ column.badge }}</span>
               <span class="ln-compare__head-title">{{ column.title }}</span>
-              <span v-if="column.text" class="ln-compare__head-text">{{ column.text }}</span>
+              <span v-if="column.text" class="ln-compare__head-text" v-html="column.text" />
               <LnButton
                 v-if="column.action"
                 :text="column.action.text"
@@ -139,7 +139,7 @@ watch(
             <tr>
               <th scope="row" class="ln-compare__label">
                 <span>{{ row.label }}</span>
-                <span v-if="row.text" class="ln-compare__label-text">{{ row.text }}</span>
+                <span v-if="row.text" class="ln-compare__label-text" v-html="row.text" />
               </th>
               <td
                 v-for="(value, vi) in row.values"
@@ -167,7 +167,7 @@ watch(
       </table>
     </div>
 
-    <p v-if="props.note" class="ln-compare__note">{{ props.note }}</p>
+    <p v-if="props.note" class="ln-compare__note" v-html="props.note" />
     <slot />
   </LnSection>
 </template>
