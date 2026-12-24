@@ -1,5 +1,12 @@
 # vitepress-theme-neptu-landing
 
+## 0.20.6
+
+### Patch Changes
+
+- 4cc60f1: fix
+- vitepress-theme-neptu@0.20.6
+
 ## 0.20.5
 
 ### Patch Changes
