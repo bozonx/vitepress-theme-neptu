@@ -43,7 +43,7 @@ const sectionProps = useSectionProps(props)
     <LnHeading :eyebrow="props.eyebrow" :title="props.title" :text="props.text" :align="props.align" />
     <figure v-if="props.src" class="ln-embed__frame">
       <iframe :src="resolveUrl(props.src)" :title="iframeTitle" :loading="props.loading" :allow="props.allow" :sandbox="props.sandbox" :style="{ aspectRatio: props.mediaRatio }" />
-      <figcaption v-if="props.caption">{{ props.caption }}</figcaption>
+      <figcaption v-if="props.caption" v-html="props.caption" />
     </figure>
     <LnButtonGroup v-if="props.actions?.length" :actions="props.actions" :align="props.align" class="ln-embed__actions" />
     <slot />

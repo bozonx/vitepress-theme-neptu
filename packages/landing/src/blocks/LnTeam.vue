@@ -72,7 +72,7 @@ const sectionProps = useSectionProps(props)
         <h4 class="ln-member__name">{{ member.name }}</h4>
         <p v-if="member.role" class="ln-member__role">{{ member.role }}</p>
         <p v-if="member.department" class="ln-member__department">{{ member.department }}</p>
-        <p v-if="member.text" class="ln-member__text">{{ member.text }}</p>
+        <p v-if="member.text" class="ln-member__text" v-html="member.text" />
         <div v-if="member.meta?.length" class="ln-member__meta"><span v-for="meta in member.meta" :key="meta">{{ meta }}</span></div>
 
         <div v-if="member.links?.length" class="ln-member__links">

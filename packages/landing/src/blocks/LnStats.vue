@@ -48,10 +48,10 @@ const sectionProps = useSectionProps(props)
         <LnIcon v-if="item.icon" :icon="item.icon" size="1.5rem" class="ln-stat__icon" />
         <p class="ln-stat__value">{{ item.value }}</p>
         <p v-if="item.label" class="ln-stat__label">{{ item.label }}</p>
-        <p v-if="item.text" class="ln-stat__text">{{ item.text }}</p>
+        <p v-if="item.text" class="ln-stat__text" v-html="item.text" />
         <p v-if="item.trend" class="ln-stat__trend" :class="`is-${item.trendDirection ?? 'neutral'}`">{{ item.trend }}</p>
         <p v-if="item.source" class="ln-stat__source">{{ item.source }}</p>
-        <p v-if="item.note" class="ln-stat__note">{{ item.note }}</p>
+        <p v-if="item.note" class="ln-stat__note" v-html="item.note" />
       </LnCard>
       <slot />
     </LnGrid>
