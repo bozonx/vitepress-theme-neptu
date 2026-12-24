@@ -99,6 +99,27 @@ body {
   padding-inline: var(--ln-page-px);
 }
 
+/* Inline links inside landing blocks and prose. `:where()` keeps specificity
+ * minimal so component link primitives (`.ln-btn`, `.ln-card`, etc.) win. */
+.ln-page
+  :where(p, li, figcaption, blockquote, span, td, th, .ln-faq__answer, .ln-content__prose)
+  a:where(:not([class*='ln-'])) {
+  color: var(--ln-c-brand-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition:
+    color var(--ln-duration) var(--ln-ease),
+    text-decoration-color var(--ln-duration) var(--ln-ease);
+}
+
+.ln-page
+  :where(p, li, figcaption, blockquote, span, td, th, .ln-faq__answer, .ln-content__prose)
+  a:where(:not([class*='ln-'])):hover {
+  text-decoration-color: currentColor;
+}
+
 /* Task lists */
 .vp-doc li.task-list-item,
 .ln-page li.task-list-item {
