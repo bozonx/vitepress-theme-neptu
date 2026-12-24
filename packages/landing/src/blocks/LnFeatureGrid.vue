@@ -107,9 +107,40 @@ const sectionProps = useSectionProps(props)
   border-color: var(--ln-c-border);
   border-radius: 0;
   border-width: 0;
-  border-left-width: var(--ln-border-width);
-  border-left-style: solid;
   padding-block: 0.25rem;
+  padding-inline-start: 0;
+}
+
+@container ln-grid (min-width: 40rem) {
+  .ln-features--bordered :deep(.ln-grid--2) > .ln-feature:not(:nth-child(2n + 1)),
+  .ln-features--bordered :deep(.ln-grid--3) > .ln-feature:not(:nth-child(2n + 1)),
+  .ln-features--bordered :deep(.ln-grid--4) > .ln-feature:not(:nth-child(2n + 1)) {
+    border-inline-start-width: var(--ln-border-width);
+    border-inline-start-style: solid;
+    padding-inline-start: var(--ln-card-padding);
+  }
+}
+
+@container ln-grid (min-width: 60rem) {
+  .ln-features--bordered :deep(.ln-grid--3) > .ln-feature {
+    border-inline-start-width: var(--ln-border-width);
+    border-inline-start-style: solid;
+    padding-inline-start: var(--ln-card-padding);
+  }
+  .ln-features--bordered :deep(.ln-grid--3) > .ln-feature:nth-child(3n + 1) {
+    border-inline-start-width: 0;
+    padding-inline-start: 0;
+  }
+
+  .ln-features--bordered :deep(.ln-grid--4) > .ln-feature {
+    border-inline-start-width: var(--ln-border-width);
+    border-inline-start-style: solid;
+    padding-inline-start: var(--ln-card-padding);
+  }
+  .ln-features--bordered :deep(.ln-grid--4) > .ln-feature:nth-child(4n + 1) {
+    border-inline-start-width: 0;
+    padding-inline-start: 0;
+  }
 }
 
 .ln-feature__icon {

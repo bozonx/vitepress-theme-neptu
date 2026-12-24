@@ -35,7 +35,15 @@ function normalizeText(value: unknown): string | undefined {
 }
 
 function toIsoDate(value: unknown): string | undefined {
-  if (value === null || value === undefined || value === '') return
+  if (
+    value === null ||
+    value === undefined ||
+    value === '' ||
+    typeof value === 'boolean'
+  ) {
+    return
+  }
+  if (typeof value === 'number' && value <= 0) return
 
   const date = new Date(value as string | number | Date)
   if (Number.isNaN(date.getTime())) return

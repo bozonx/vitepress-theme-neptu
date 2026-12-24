@@ -45,6 +45,29 @@ describe('resolveBlockMedia', () => {
     expect(resolveBlockMedia(blocks, MD_PATH)).toEqual(blocks)
   })
 
+  it('does not touch non-media fields even when they start with ./ or ../', () => {
+    const blocks = [
+      {
+        type: 'code',
+        items: [
+          {
+            label: './install',
+            lang: 'bash',
+            code: './install-linux.sh\n./install-linux.sh permissions',
+            caption: '../README.md has details',
+          },
+        ],
+      },
+      {
+        type: 'features',
+        text: './local-script.sh',
+        items: [{ title: '../parent', text: './command --flag' }],
+      },
+    ]
+
+    expect(resolveBlockMedia(blocks, MD_PATH)).toEqual(blocks)
+  })
+
   it('does not touch bare paths', () => {
     expect(resolveBlockMedia([{ image: 'media/hero.svg' }], MD_PATH)).toEqual([
       { image: 'media/hero.svg' },
