@@ -785,4 +785,14 @@ describe('addJsonLd', () => {
     expect(json['@type']).toBe('CustomType')
     expect(json.custom).toBe(true)
   })
+
+  it('omits dateModified when lastUpdated is 0 (uncommitted file)', () => {
+    vi.mocked(sharedUtils.isPost).mockReturnValue(true)
+    const ctx = createContext()
+    ctx.pageData.lastUpdated = 0
+    addJsonLd(ctx)
+    expect(ctx.head).toHaveLength(1)
+    const json = JSON.parse((ctx.head[0] as [string, any, string])[2])
+    expect(json.dateModified).toBeUndefined()
+  })
 })
