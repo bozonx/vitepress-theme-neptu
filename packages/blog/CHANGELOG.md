@@ -1,5 +1,11 @@
 # vitepress-theme-neptu
 
+## 0.20.7
+
+### Patch Changes
+
+- adb0fa4: fix root
+
 ## 0.20.6
 
 No changes in this release.
