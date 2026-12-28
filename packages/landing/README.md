@@ -109,10 +109,6 @@ Use the landing theme's built-in root layout:
 layout: locale-selector
 navbar: false
 sidebar: false
-localeSelector:
-  title: Choose your language
-  description: Select the language you want to use.
-  recommendedLabel: Recommended for your browser
 head:
   - - meta
     - name: robots

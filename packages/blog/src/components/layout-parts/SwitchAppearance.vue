@@ -78,6 +78,13 @@ const switchTitle = computed(() => {
   transform: translateX(18px);
 }
 
+.appearance-wrapper {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  padding-inline: 0.7rem;
+}
+
 .VPSwitch {
   position: relative;
   border-radius: 11px;
@@ -85,13 +92,14 @@ const switchTitle = computed(() => {
   width: 40px;
   height: 22px;
   flex-shrink: 0;
-  border: 1px solid var(--switch-appearance-border-color);
-  background-color: var(--switch-appearance-bg-color);
+  cursor: pointer;
+  border: 1px solid var(--switch-appearance-border-color, var(--vp-input-border-color, var(--vp-c-border, #c2c2c4)));
+  background-color: var(--switch-appearance-bg-color, var(--vp-input-switch-bg-color, rgba(142, 150, 170, 0.14)));
   transition: border-color 0.25s !important;
 }
 
 .VPSwitch:hover {
-  border-color: var(--switch-appearance-border-color-hover);
+  border-color: var(--switch-appearance-border-color-hover, var(--vp-c-brand-1, #3451b2));
 }
 
 .check {
@@ -102,7 +110,7 @@ const switchTitle = computed(() => {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background-color: var(--switch-appearance-check-bg);
+  background-color: var(--switch-appearance-check-bg, var(--vp-c-neutral-inverse, #ffffff));
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.04),
     0 1px 2px rgba(0, 0, 0, 0.06);
@@ -124,7 +132,7 @@ const switchTitle = computed(() => {
   left: 3px;
   width: 12px;
   height: 12px;
-  color: var(--switch-appearance-icon-color);
+  color: var(--switch-appearance-icon-color, var(--vp-c-text-2, rgba(60, 60, 67, 0.78)));
 }
 
 .dark .icon [class^='vpi-'] {

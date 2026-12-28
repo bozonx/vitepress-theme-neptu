@@ -66,12 +66,16 @@ onMounted(async () => {
 
 <template>
   <div class="locale-selector-wrapper min-h-screen flex flex-col relative">
-    <header class="w-full absolute top-0 left-0 z-10">
+    <header class="locale-selector-header w-full absolute top-0 left-0 z-10">
       <HomeTopBar />
     </header>
     <main class="locale-selector flex-1">
-      <section class="locale-selector__panel" aria-labelledby="locale-selector-title">
-        <h1 id="locale-selector-title" class="locale-selector__title">{{ title }}</h1>
+      <section
+        class="locale-selector__panel"
+        :aria-labelledby="title ? 'locale-selector-title' : undefined"
+        :aria-label="title ? undefined : 'Languages'"
+      >
+        <h1 v-if="title" id="locale-selector-title" class="locale-selector__title">{{ title }}</h1>
 
         <nav ref="listEl" class="locale-selector__links" aria-label="Languages">
           <a
@@ -178,8 +182,25 @@ onMounted(async () => {
 </style>
 
 <style scoped>
+.locale-selector-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.locale-selector-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+}
+
 .locale-selector {
   box-sizing: border-box;
+  flex: 1;
   display: grid;
   min-height: 100vh;
   min-height: 100svh;
