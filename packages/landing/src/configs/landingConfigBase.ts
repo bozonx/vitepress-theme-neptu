@@ -138,11 +138,10 @@ export function mergeLandingConfig(
   const baseLocale = (
     landingBaseLocales as unknown as Record<string, { t: Record<string, unknown> }>
   )[baseLocaleKey]
-  const primaryLocaleTheme = (
-    (config.locales || {})[primaryLocaleKey] as
-      | { themeConfig?: LandingThemeConfig }
-      | undefined
-  )?.themeConfig
+  const primaryLocale = (config.locales || {})[primaryLocaleKey] as
+    | { title?: string; description?: string; themeConfig?: LandingThemeConfig }
+    | undefined
+  const primaryLocaleTheme = primaryLocale?.themeConfig
 
   // Build a locale-index → dir map for the inline head script that sets
   // <html dir> before the first paint (prevents LTR→RTL flash).
@@ -159,8 +158,9 @@ export function mergeLandingConfig(
   return {
     ...landingBaseConfig,
     ...config,
-    title: config.title || config.rootMeta?.title,
-    description: config.description || config.rootMeta?.description,
+    title: config.title || config.rootMeta?.title || primaryLocale?.title,
+    description:
+      config.description || config.rootMeta?.description || primaryLocale?.description,
     head: [
       // Consent Mode v2 defaults. Must be the very first script on the page:
       // the signals only bind tags that load after them.

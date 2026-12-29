@@ -396,4 +396,18 @@ describe('defineLandingConfig', () => {
     expect(autoLoadLocales).not.toHaveBeenCalled()
     expect(result.locales.ru.lang).toBe('ru-RU')
   })
+
+  it('falls back to primaryLocale title and description when root title/description are omitted', () => {
+    const result = mergeLandingConfig({
+      siteUrl: 'https://example.com',
+      primaryLocale: 'en',
+      locales: {
+        en: { lang: 'en-US', title: 'Tecloid', description: 'Tecloid docs' },
+        ru: { lang: 'ru-RU', title: 'Tecloid RU', description: 'Документация' },
+      },
+    })
+
+    expect(result.title).toBe('Tecloid')
+    expect(result.description).toBe('Tecloid docs')
+  })
 })
