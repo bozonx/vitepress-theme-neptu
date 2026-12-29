@@ -9,4 +9,6 @@ head:
   - - meta
     - name: robots
       content: noindex
+localeSelector:
+  title: Neptu-landing example
 ---
