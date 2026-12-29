@@ -25,7 +25,7 @@ const selectorConfig = computed(
 // The page is language-neutral on purpose: no prose to translate. The only text
 // is the site title, which falls back to the primary locale's title in
 // `mergeBlogConfig`.
-const title = computed(() => props.title || selectorConfig.value.title || site.value.title)
+const title = computed(() => props.title ?? selectorConfig.value.title ?? site.value.title)
 
 // `root` is never a Neptu content locale — it is VitePress' "no locale matched"
 // sentinel — so it must not become an entry in the language selector.

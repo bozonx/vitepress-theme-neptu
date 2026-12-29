@@ -62,4 +62,18 @@ describe('LocaleSelector', () => {
     expect(wrapper.get('h1').text()).toBe('Neptu blog theme')
     expect(wrapper.find('.locale-selector__description').exists()).toBe(false)
   })
+
+  it('hides the title when an empty string is passed explicitly', () => {
+    mockSite.value = {
+      base: '/',
+      title: 'Neptu blog theme',
+      locales: {
+        en: { label: 'English', lang: 'en-US' },
+      },
+    }
+
+    const wrapper = mount(LocaleSelector, { props: { title: '' } })
+
+    expect(wrapper.find('h1').exists()).toBe(false)
+  })
 })
