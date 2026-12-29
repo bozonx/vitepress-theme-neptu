@@ -8,6 +8,7 @@ import { useLocaleDir } from '../composables/useLocaleDir.ts'
 import ImageLightbox from '../components/doc-components/ImageLightbox.vue'
 import BlogHome from './BlogHome.vue'
 import DefaultLayout from './DefaultLayout.vue'
+import LocaleSelector from '../components/LocaleSelector.vue'
 import { LightboxLocalesKey } from '../composables/useLightbox.ts'
 import { TranslationsKey } from '../composables/useTranslations.ts'
 import { resolveTranslationsByFilePath } from '../utils/shared/index.ts'
@@ -19,6 +20,7 @@ useLocaleDir()
 
 const BUILTIN_LAYOUTS = [
   'home',
+  'locale-selector',
   'post',
   'page',
   'util',
@@ -45,6 +47,7 @@ const layoutKind = computed(() => {
   if (page.value.isNotFound) return 'not-found'
   const l = frontmatter.value?.layout
   if (l === false) return 'raw'
+  if (l === 'locale-selector') return 'locale-selector'
   if (l === 'home') return 'home'
   if (customLayout.value) return 'custom'
   return 'default'
@@ -65,6 +68,8 @@ provide(LightboxLocalesKey, lightboxLocales)
   <NotFound v-if="layoutKind === 'not-found'" />
 
   <Content v-else-if="layoutKind === 'raw'" />
+
+  <LocaleSelector v-else-if="layoutKind === 'locale-selector'" />
 
   <BlogHome v-else-if="layoutKind === 'home'" :scroll-y="scrollY">
     <template v-if="$slots['nav-bar-content-before']" #nav-bar-content-before>
